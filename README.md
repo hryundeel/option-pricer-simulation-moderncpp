@@ -52,11 +52,11 @@ auto result = bs.and_then([&](const auto& m) { return mc::price(m, asian, {.step
 ```cmake
 include(FetchContent)
 FetchContent_Declare(optpricer
-    GIT_REPOSITORY https://github.com/hryundeel/option-pricer-moderncpp.git
+    GIT_REPOSITORY https://github.com/hryundeel/option-pricer-simulation-moderncpp.git
     GIT_TAG        main)
 FetchContent_MakeAvailable(optpricer)
 
 target_link_libraries(my_app PRIVATE optpricer::optpricer)
 ```
 
-`add_subdirectory(path/to/option-pricer-moderncpp)` works as well.
+`add_subdirectory(path/to/option-pricer-simulation-moderncpp)` works as well.
