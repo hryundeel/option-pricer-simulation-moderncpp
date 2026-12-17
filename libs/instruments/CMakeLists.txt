@@ -1,0 +1,5 @@
+add_library(optpricer_instruments INTERFACE)
+add_library(optpricer::instruments ALIAS optpricer_instruments)
+
+target_include_directories(optpricer_instruments INTERFACE include)
+target_link_libraries(optpricer_instruments INTERFACE optpricer::core)

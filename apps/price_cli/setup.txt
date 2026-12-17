@@ -1,0 +1,21 @@
+model = heston              # black_scholes | heston
+spot = 100
+rate = 0.05
+dividend_yield = 0
+
+# volatility = 0.2          # black_scholes
+v0 = 0.04                   # heston
+kappa = 1.5
+theta = 0.04
+xi = 0.5
+rho = -0.7
+
+option = european           # european | asian_arithmetic | asian_geometric
+type = call                 # call | put
+strike = 100
+maturity = 1
+
+paths = 500000
+steps = 100
+seed = 42
+threads = 0                 # 0 = all cores
