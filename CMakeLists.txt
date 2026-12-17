@@ -9,9 +9,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(optpricer_warnings INTERFACE)
-target_compile_options(optpricer_warnings INTERFACE
-    -Wall -Wextra -Wpedantic
-    -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast)
+if(MSVC)
+    target_compile_options(optpricer_warnings INTERFACE /W4)
+else()
+    target_compile_options(optpricer_warnings INTERFACE
+        -Wall -Wextra -Wpedantic
+        -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast)
+endif()
 
 add_subdirectory(libs/core)
 add_subdirectory(libs/random)
